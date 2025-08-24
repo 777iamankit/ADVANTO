@@ -106,3 +106,36 @@ Content-Type: application/json
 ###
 GET http://localhost:5000/auth/owner-only
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzU2MDYwNzMxLCJleHAiOjE3NTYwNjQzMzF9.7FgbB5pC8wab1NvZ5SuyLKpwK0Gdn8fHepBZW7c3NN4
+
+
+###
+POST http://localhost:5000/admin/stores/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDYxOTYxLCJleHAiOjE3NTYwNjU1NjF9.UV29bPTALug_T6HRvAbkwA_NWh8Af7bHUW9NJDOeuI0
+
+{
+  "name": "SuperMart",
+  "email": "supermart@example.com",
+  "address": "Main Road, City",
+  "owner_id": 6
+}
+
+
+
+###
+POST http://localhost:5000/admin/users/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDYxOTYxLCJleHAiOjE3NTYwNjU1NjF9.UV29bPTALug_T6HRvAbkwA_NWh8Af7bHUW9NJDOeuI0
+
+{
+  "name": "Another User Another User An",
+  "email": "newuser@example.com",
+  "password": "Test@123",
+  "address": "Somewhere Street",
+  "role": "user"
+}
+
+
+###
+GET http://localhost:5000/admin/dashboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDYxOTYxLCJleHAiOjE3NTYwNjU1NjF9.UV29bPTALug_T6HRvAbkwA_NWh8Af7bHUW9NJDOeuI0
