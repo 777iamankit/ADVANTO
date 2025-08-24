@@ -80,4 +80,13 @@ router.post("/login", (req, res) => {
 });
 
 
+const authMiddleware=require('../middleware/authMiddleware.js');
+// Test protected route
+router.get("/me", authMiddleware, (req, res) => {
+  res.json({
+    message: "User verified successfully",
+    user: req.user
+  });
+});
+
 module.exports=router;

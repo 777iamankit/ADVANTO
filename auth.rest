@@ -18,3 +18,9 @@ Content-Type: application/json
   "email": "john@example.com",
   "password": "Test@123"
 }
+
+
+###
+GET http://localhost:5000/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNTkyMjMsImV4cCI6MTc1NjA2MjgyM30.F6w4eTBVKjUv5pwrAnupKHl_IS2s1328AnveLyDKCME
+
