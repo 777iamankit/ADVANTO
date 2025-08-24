@@ -24,3 +24,85 @@ Content-Type: application/json
 GET http://localhost:5000/auth/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNTkyMjMsImV4cCI6MTc1NjA2MjgyM30.F6w4eTBVKjUv5pwrAnupKHl_IS2s1328AnveLyDKCME
 
+###
+GET http://localhost:5000/auth/admin-only
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDYwNDM5LCJleHAiOjE3NTYwNjQwMzl9.tvoFicex4cQZQzQgBJXew_yDmX_DUa0C-BiiGhefe2I
+
+
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Test@123"
+}
+
+
+###
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Admin User Admin User Admin",
+  "email": "admin@example.com",
+  "password": "Test@123",
+  "address": "HQ Admin City",
+  "role": "admin"
+}
+
+###
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Normal User Normal User Norm",
+  "email": "user@example.com",
+  "password": "Test@123",
+  "address": "123 User Street, City",
+  "role": "user"
+}
+
+
+###
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Store Owner Store Owner St",
+  "email": "owner@example.com",
+  "password": "Test@123",
+  "address": "45 Shop Lane, City",
+  "role": "owner"
+}
+
+
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Test@123"
+}
+
+###
+GET http://localhost:5000/auth/user-only
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjA2NjQsImV4cCI6MTc1NjA2NDI2NH0.N677f7-BFabkGqefeLBL11sUCsPkcMIgcS0GqmJuYZ4
+
+
+
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "owner@example.com",
+  "password": "Test@123"
+}
+
+
+
+###
+GET http://localhost:5000/auth/owner-only
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzU2MDYwNzMxLCJleHAiOjE3NTYwNjQzMzF9.7FgbB5pC8wab1NvZ5SuyLKpwK0Gdn8fHepBZW7c3NN4

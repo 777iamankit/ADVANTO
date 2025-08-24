@@ -89,4 +89,22 @@ router.get("/me", authMiddleware, (req, res) => {
   });
 });
 
+
+
+const roleMiddleware=require('../middleware/roleMiddleware.js');
+// Test route for admin only
+router.get("/admin-only", authMiddleware, roleMiddleware(["admin"]), (req, res) => {
+  res.json({ message: "Welcome Admin! You have access." });
+});
+
+// Test route for normal users only
+router.get("/user-only", authMiddleware, roleMiddleware(["user"]), (req, res) => {
+  res.json({ message: "Welcome User! You can submit ratings." });
+});
+
+// Test route for store owners only
+router.get("/owner-only", authMiddleware, roleMiddleware(["owner"]), (req, res) => {
+  res.json({ message: "Welcome Store Owner! You can view your store ratings." });
+});
+
 module.exports=router;
