@@ -219,3 +219,14 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6I
 ###
 GET http://localhost:5000/admin/stores?sortBy=name&order=asc
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDk2MDMyLCJleHAiOjE3NTYxODI0MzJ9.5DGqU7TYyCwvGWkg88rYtf6j_73dXEFwgLKZUs6vXlA
+
+
+###
+PUT http://localhost:5000/auth/update-password
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYxMTc0NTIsImV4cCI6MTc1NjIwMzg1Mn0.vbDha3Aq8b6U9szcjnjNcmF8Qr4VCVE-AUOTe34tqio
+
+{
+  "oldPassword": "Test@123",
+  "newPassword": "New@Password123"
+}

@@ -107,4 +107,64 @@ router.get("/owner-only", authMiddleware, roleMiddleware(["owner"]), (req, res) 
   res.json({ message: "Welcome Store Owner! You can view your store ratings." });
 });
 
+
+
+
+// routes/auth.js
+
+
+// 🟢 Update Password (Protected - for all logged-in users)
+router.put('/update-password', authMiddleware, async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+    const userId = req.user.id; // From JWT token
+
+    // 1. Validate input
+    if (!oldPassword || !newPassword) {
+      return res.status(400).json({ error: "Old password and new password are required" });
+    }
+
+    // 2. Validate new password meets criteria
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,16}$/;
+    if (!passwordRegex.test(newPassword)) {
+      return res.status(400).json({
+        error: "New password must be 8-16 characters, include one uppercase letter and one special character"
+      });
+    }
+
+    // 3. Fetch user from database
+    const getUserQuery = "SELECT password FROM users WHERE id = ?";
+    db.query(getUserQuery, [userId], async (err, results) => {
+      if (err) {
+        return res.status(500).json({ error: "Database error" });
+      }
+      if (results.length === 0) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      const user = results[0];
+
+      // 4. Verify old password
+      const isMatch = await bcrypt.compare(oldPassword, user.password);
+      if (!isMatch) {
+        return res.status(400).json({ error: "Old password is incorrect" });
+      }
+
+      // 5. Hash new password
+      const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+
+      // 6. Update password in database
+      const updateQuery = "UPDATE users SET password = ? WHERE id = ?";
+      db.query(updateQuery, [hashedNewPassword, userId], (updateErr) => {
+        if (updateErr) {
+          return res.status(500).json({ error: "Database error" });
+        }
+        res.json({ message: "Password updated successfully" });
+      });
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
 module.exports=router;
