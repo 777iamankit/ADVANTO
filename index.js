@@ -3,6 +3,11 @@ const db=require('./db.js');
 const app=express();
 app.use(express.json());
 
+const cors = require('cors');
+
+// Add this after creating your app but before your routes
+app.use(cors());
+
 const authRoutes=require('./routes/auth.js');
 app.use("/auth",authRoutes);
 

@@ -230,3 +230,25 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6I
   "oldPassword": "Test@123",
   "newPassword": "New@Password123"
 }
+
+###
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Test User Test User Test User", 
+  "email": "testuser@example.com",
+  "password": "Test@123",  
+  "address": "123 Test Street, City",
+  "role": "user"
+}
+
+
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email":"testuser@example.com",
+  "password":"Test@123"
+}
