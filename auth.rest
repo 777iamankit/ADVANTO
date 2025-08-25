@@ -139,3 +139,83 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6I
 ###
 GET http://localhost:5000/admin/dashboard
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDYxOTYxLCJleHAiOjE3NTYwNjU1NjF9.UV29bPTALug_T6HRvAbkwA_NWh8Af7bHUW9NJDOeuI0
+
+
+###
+GET http://localhost:5000/stores
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjI5NDgsImV4cCI6MTc1NjA2NjU0OH0.bqxX-sqHEYdcDyOu_ChGAnTdB83ezAoez6X-TabxzC8
+
+
+
+###
+POST http://localhost:5000/stores/2/rate
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjI5NDgsImV4cCI6MTc1NjA2NjU0OH0.bqxX-sqHEYdcDyOu_ChGAnTdB83ezAoez6X-TabxzC8
+
+{
+  "rating": 5
+}
+
+###
+POST http://localhost:5000/stores/2/rate
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjI5NDgsImV4cCI6MTc1NjA2NjU0OH0.bqxX-sqHEYdcDyOu_ChGAnTdB83ezAoez6X-TabxzC8
+
+{
+  "rating": 3
+}
+
+
+###
+GET http://localhost:5000/owner/my-store
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzU2MDYzNDEzLCJleHAiOjE3NTYwNjcwMTN9.fBwQ-_EKADAN8JurQRBdofRBdr3fshllJAL4FJwVnI4
+Content-Type: application/json
+
+###
+POST http://localhost:5000/stores/3/rate
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjA2NjQsImV4cCI6MTc1NjA2NDI2NH0.N677f7-BFabkGqefeLBL11sUCsPkcMIgcS0GqmJuYZ4
+
+{
+  "rating": 5
+}
+
+
+
+###
+GET http://localhost:5000/owner/my-ratings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzU2MDYzNDEzLCJleHAiOjE3NTYwNjcwMTN9.fBwQ-_EKADAN8JurQRBdofRBdr3fshllJAL4FJwVnI4
+Content-Type: application/json
+
+
+###
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Test@123"
+}
+
+
+
+###
+GET http://localhost:5000/stores/my-ratings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nywicm9sZSI6InVzZXIiLCJpYXQiOjE3NTYwNjQ0NzIsImV4cCI6MTc1NjA2ODA3Mn0.5tS5C4lxFAAm4W7Ih4Qj9uQz3L5yeF1OKfN5P0NCk_o
+Content-Type: application/json
+
+
+
+###
+GET http://localhost:5000/admin/users?sortBy=email&order=desc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDk2MDMyLCJleHAiOjE3NTYxODI0MzJ9.5DGqU7TYyCwvGWkg88rYtf6j_73dXEFwgLKZUs6vXlA
+
+
+
+###
+GET http://localhost:5000/admin/users?role=user&sortBy=name&order=asc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDk2MDMyLCJleHAiOjE3NTYxODI0MzJ9.5DGqU7TYyCwvGWkg88rYtf6j_73dXEFwgLKZUs6vXlA
+
+###
+GET http://localhost:5000/admin/stores?sortBy=name&order=asc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU2MDk2MDMyLCJleHAiOjE3NTYxODI0MzJ9.5DGqU7TYyCwvGWkg88rYtf6j_73dXEFwgLKZUs6vXlA

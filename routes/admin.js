@@ -78,4 +78,89 @@ router.get("/dashboard", authMiddleware, roleMiddleware(["admin"]), (req, res) =
   });
 });
 
+
+
+// 🟢 List Users with Sorting & Filtering
+router.get("/users", authMiddleware, roleMiddleware(["admin"]), (req, res) => {
+  const { sortBy = "name", order = "asc", role, email, address, name } = req.query;
+
+  // allowed fields to sort by
+  const allowedSort = ["name", "email", "address", "role"];
+  const allowedOrder = ["asc", "desc"];
+
+  const sortField = allowedSort.includes(sortBy) ? sortBy : "name";
+  const sortOrder = allowedOrder.includes(order.toLowerCase()) ? order : "asc";
+
+  let query = "SELECT id, name, email, address, role FROM users WHERE 1=1";
+  const params = [];
+
+  if (role) {
+    query += " AND role = ?";
+    params.push(role);
+  }
+  if (email) {
+    query += " AND email LIKE ?";
+    params.push(`%${email}%`);
+  }
+  if (address) {
+    query += " AND address LIKE ?";
+    params.push(`%${address}%`);
+  }
+  if (name) {
+    query += " AND name LIKE ?";
+    params.push(`%${name}%`);
+  }
+
+  query += ` ORDER BY ${sortField} ${sortOrder}`;
+
+  db.query(query, params, (err, results) => {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.json(results);
+  });
+});
+
+
+
+
+
+// 🟢 List Stores with Sorting & Filtering
+router.get("/stores", authMiddleware, roleMiddleware(["admin"]), (req, res) => {
+  const { sortBy = "name", order = "asc", name, email, address } = req.query;
+
+  const allowedSort = ["name", "email", "address"];
+  const allowedOrder = ["asc", "desc"];
+
+  const sortField = allowedSort.includes(sortBy) ? sortBy : "name";
+  const sortOrder = allowedOrder.includes(order.toLowerCase()) ? order : "asc";
+
+  let query = `
+    SELECT s.id, s.name, s.email, s.address,
+      (SELECT AVG(r.rating) FROM ratings r WHERE r.store_id = s.id) AS rating
+    FROM stores s
+    WHERE 1=1
+  `;
+  const params = [];
+
+  if (name) {
+    query += " AND s.name LIKE ?";
+    params.push(`%${name}%`);
+  }
+  if (email) {
+    query += " AND s.email LIKE ?";
+    params.push(`%${email}%`);
+  }
+  if (address) {
+    query += " AND s.address LIKE ?";
+    params.push(`%${address}%`);
+  }
+
+  query += ` ORDER BY ${sortField} ${sortOrder}`;
+
+  db.query(query, params, (err, results) => {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.json(results);
+  });
+});
+
+
 module.exports = router;
